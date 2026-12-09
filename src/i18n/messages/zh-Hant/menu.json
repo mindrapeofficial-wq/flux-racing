@@ -554,7 +554,6 @@
     "carModelBy": "{car}：模型製作 <name>{maker}</name>",
     "carPhysicsBy": "{car}：物理製作 <name>{maker}</name>",
     "carRoleBy": "{car}：{role} <name>{maker}</name>",
-    "fluxBy": "FLUX Racing 開發者：<name>{maker}</name>",
     "gameBy": "基於 LibreCorsa，開發者：<name>{maker}</name>",
     "donateHint": "你隨時可透過賽道或車輛旁的「來源」按鈕贊助創作者。",
     "readyAnnouncement": "載入完成。",

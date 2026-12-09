@@ -14,7 +14,7 @@ import { useUnits } from "@/lib/settings/ui-prefs";
 import { DISTANCE_LABEL, distanceIn } from "@/lib/settings/units";
 import { carById, type CarId } from "@/lib/cars/car-registry";
 import { supportLabel } from "@/lib/modder-support";
-import { carMaker, circuitMaker, FLUX_MAKER, GAME_MAKER } from "@/lib/modders";
+import { carMaker, circuitMaker, GAME_MAKER } from "@/lib/modders";
 import { useStoreBuild } from "@/lib/use-store-build";
 import { sealedContentProblem } from "@/lib/sealed-content";
 
@@ -82,7 +82,6 @@ const MakersLines: React.FC<{ trackId: string; trackName: string; carId: CarId }
             : tx.rich("carRoleBy", { car: carTitle, role: car.role.toLowerCase(), maker: car.name, name }),
       maker: car,
     },
-    { key: "flux", text: tx.rich("fluxBy", { maker: FLUX_MAKER.name, name }), maker: FLUX_MAKER },
     { key: "game", text: tx.rich("gameBy", { maker: GAME_MAKER.name, name }), maker: GAME_MAKER },
   ].filter((l): l is NonNullable<typeof l> => l !== null);
   const anySupport = !store && lines.some((l) => l.maker.support);

@@ -554,7 +554,6 @@
     "carModelBy": "{car}: mô hình của <name>{maker}</name>",
     "carPhysicsBy": "{car}: vật lý của <name>{maker}</name>",
     "carRoleBy": "{car}: {role} của <name>{maker}</name>",
-    "fluxBy": "FLUX Racing của <name>{maker}</name>",
     "gameBy": "Dựa trên LibreCorsa của <name>{maker}</name>",
     "donateHint": "Bạn có thể ủng hộ họ bất cứ lúc nào từ nút Nguồn bên cạnh đường đua hoặc xe.",
     "readyAnnouncement": "Đã tải xong.",
