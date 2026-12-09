@@ -92,3 +92,6 @@ UI-RESEARCH-*.md
 
 # Renders of cars wearing their livery templates (scripts/cars/build-livery-templates.ts checks), for review only
 /docs/livery-templates/_checks/
+
+# _next/static of earlier deploys, re-uploaded so cached pages keep finding their chunks
+/.deployed-static/

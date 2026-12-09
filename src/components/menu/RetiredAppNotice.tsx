@@ -2,7 +2,6 @@
 
 import { useId, useSyncExternalStore } from "react";
 import { useTranslations } from "use-intl/react";
-import { inElectronApp } from "@/components/account/format";
 import { Button, Card, IconButton, Sheet } from "@/components/ui";
 import { Icon } from "@/components/ui/icons/Icon";
 import { cx } from "@/components/ui/styles";
@@ -64,12 +63,15 @@ function dismiss(spot: RetiredAppNoticeSpot): void {
  * at the top of Settings > Force feedback, where those players get stuck. Each place is dismissed on its own, for a
  * week (RETIRED_APP_NOTICE_SNOOZE_MS). Nothing in the static page: it shows once the browser has been asked.
  */
+const FLUX_RACING_HAS_RETIRED_APP: boolean = false;
+
 export function RetiredAppNotice({ spot, className }: { spot: RetiredAppNoticeSpot; className?: string }) {
   const tx = useTranslations("menu.retiredApp");
   const headingId = useId();
   const shown = useSyncExternalStore(
     subscribe,
-    () => inElectronApp() && !hiddenThisVisit.has(spot) && !snoozed(spot, Date.now()),
+    // FLUX Racing has no retired desktop app: the only Electron it runs in is FLUX's own, so this never shows
+    () => FLUX_RACING_HAS_RETIRED_APP && !hiddenThisVisit.has(spot) && !snoozed(spot, Date.now()),
     () => false,
   );
   if (!shown) return null;
