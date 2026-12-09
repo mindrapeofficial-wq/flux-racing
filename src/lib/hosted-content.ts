@@ -40,7 +40,8 @@ export const REPO_TRACK_IDS: ReadonlySet<string> = new Set([]);
  * (`next.config.ts`, which names their folders). Never in a build, nor in a script (no NODE_ENV of "development").
  */
 const DEV_LISTED_IDS: ReadonlySet<string> = new Set(
-  process.env.NODE_ENV === "development" ? ["rwanda_official_short", "rwanda_official", "lc26", "lc25"] : []
+  // FLUX Racing: none. RISE, the LC26 and the LC25 are librecorsa.org's, not licensed to this fork
+  []
 );
 
 /** Whether this copy lists a car */

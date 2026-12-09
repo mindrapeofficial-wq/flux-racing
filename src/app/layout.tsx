@@ -6,6 +6,7 @@ import { buildIdFromEnv } from "@/lib/build-id";
 import { FORWARD_TO_GAME } from "@/lib/home/forward-to-game";
 import { I18nProvider } from "@/i18n/I18nProvider";
 import { LauncherHeartbeat } from "@/components/launcher/LauncherHeartbeat";
+import { FluxEmbedBridge } from "@/components/FluxEmbedBridge";
 import { AUTHOR_PROFILES, DOCS_URL, REPO_URL, SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL, SUBREDDIT_URL } from "@/lib/site";
 
 /*
@@ -67,7 +68,7 @@ export const metadata: Metadata = {
   creator: "KhazP",
   category: "games",
   // The patch notes as RSS (src/app/feed.xml): pages with their own alternates leave it to the home page
-  alternates: { canonical: "/", types: { "application/rss+xml": [{ url: "/feed.xml", title: "LibreCorsa: What's new" }] } },
+  alternates: { canonical: "/", types: { "application/rss+xml": [{ url: "/feed.xml", title: "FLUX Racing: What's new" }] } },
   robots: {
     index: true,
     follow: true,
@@ -171,6 +172,8 @@ export default function RootLayout({
         <I18nProvider>{children}</I18nProvider>
         {/* Under the offline launcher, it quits once no page of the game is open */}
         <LauncherHeartbeat />
+        {/* Inside FLUX, Shift+Tab opens FLUX's voice overlay */}
+        <FluxEmbedBridge />
       </body>
     </html>
   );

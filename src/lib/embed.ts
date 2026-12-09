@@ -22,6 +22,8 @@ export type EmbedContext = {
   hostname: string;
   /** Every page around this one, nearest first (location.ancestorOrigins: Chromium and Safari; Firefox has none) */
   ancestorOrigins: readonly string[] | null;
+  /** Origin of the page that opened this one (stands in for ancestorOrigins in Firefox, for FLUX only) */
+  referrerOrigin?: string;
 };
 
 /** Development and LAN testing: editor preview panes and test pages frame the dev server */
@@ -42,9 +44,13 @@ function isLocalHost(hostname: string): boolean {
  */
 export function isForeignEmbed(ctx: EmbedContext): boolean {
   if (!ctx.framed || isLocalHost(ctx.hostname)) return false;
-  if (!ctx.ancestorOrigins || ctx.ancestorOrigins.length === 0) return true;
-  return ctx.ancestorOrigins.some((o) => o !== ctx.origin);
+  if (!ctx.ancestorOrigins || ctx.ancestorOrigins.length === 0) return !(ctx.referrerOrigin && FLUX_ORIGINS.includes(ctx.referrerOrigin));
+  return ctx.ancestorOrigins.some((o) => o !== ctx.origin && !FLUX_ORIGINS.includes(o));
 }
+
+/** FLUX shows the game fullscreen inside its own page (with its voice overlay): its frames are ours. Keep in step
+ * with the frame-ancestors of /play in public/_headers */
+export const FLUX_ORIGINS: readonly string[] = ["https://fluxplayable.com", "https://www.fluxplayable.com", "https://flux.phaedra.com.es"];
 
 /** isForeignEmbed for the page this runs in */
 export function inForeignEmbed(): boolean {
@@ -55,5 +61,6 @@ export function inForeignEmbed(): boolean {
     origin: location.origin,
     hostname: location.hostname,
     ancestorOrigins: ancestors ? Array.from(ancestors) : null,
+    referrerOrigin: (() => { try { return document.referrer ? new URL(document.referrer).origin : undefined; } catch { return undefined; } })(),
   });
 }

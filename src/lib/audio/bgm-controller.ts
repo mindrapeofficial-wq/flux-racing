@@ -22,7 +22,7 @@
  *   filters, which stay in the chain.
  * Volume, mute and each pool's level come from the saved settings; a pool at zero plays nothing at all.
  */
-import { MUSIC_TRACKS, musicTrack, musicUrl, type MusicPool, type MusicTrack } from "./music-catalog";
+import { MUSIC_TRACKS, inPool, musicTrack, musicUrl, type MusicPool, type MusicTrack } from "./music-catalog";
 import { TrackBag, type MusicCue } from "./music-director";
 
 export interface NowPlaying {
@@ -165,7 +165,10 @@ export class AudioBGMController {
   private disabled: ReadonlySet<string> = new Set();
   /** Tracks whose file would not load (absent in this checkout, or a network error): left out until a reload */
   private readonly unavailable = new Set<string>();
-  private readonly bags: Record<MusicPool, TrackBag> = { menu: new TrackBag(), race: new TrackBag(), results: new TrackBag(), show: new TrackBag() };
+  // One shuffle for the menus, races and results (FLUX Racing: every track is in all three), so no song comes back
+  // until the whole catalogue has played; the pre-race show keeps its own
+  private readonly sharedBag = new TrackBag();
+  private readonly bags: Record<MusicPool, TrackBag> = { menu: this.sharedBag, race: this.sharedBag, results: this.sharedBag, show: new TrackBag() };
   /** Where a held pool's track stopped, to pick up from there */
   private readonly held: Partial<Record<MusicPool, { id: string; timeS: number }>> = {};
   private openerPlayed = false;
@@ -203,7 +206,7 @@ export class AudioBGMController {
 
   /** The music can sound for `pool` now: unlocked, its level above zero, a track of it playable */
   canPlay(pool: MusicPool): boolean {
-    return this.ctx !== null && this.levelOf(pool) > 0 && MUSIC_TRACKS.some((t) => t.pool === pool && this.playable(t.id));
+    return this.ctx !== null && this.levelOf(pool) > 0 && MUSIC_TRACKS.some((t) => inPool(t, pool) && this.playable(t.id));
   }
 
   /** Where the pre-race show's cue is (s into the cue, from its start point), while it sounds; null otherwise */
@@ -421,7 +424,7 @@ export class AudioBGMController {
     const pool = this.playing;
     if (deck?.track && !deck.leaving && ids.has(deck.track.id) && pool) this.playNext(pool);
     // The pool had nothing to play (every track of it off): one switched back on starts the music again
-    else if (pool && !this.current && MUSIC_TRACKS.some((t) => t.pool === pool && this.playable(t.id))) this.playNext(pool);
+    else if (pool && !this.current && MUSIC_TRACKS.some((t) => inPool(t, pool) && this.playable(t.id))) this.playNext(pool);
   }
 
   /** Skip: the next track of the pool playing, crossfaded (nothing while the music is held) */
@@ -563,7 +566,7 @@ export class AudioBGMController {
 
   /** The shuffle's next track of `pool` (the first menu track of all is an opener) */
   private pick(pool: MusicPool): MusicTrack | undefined {
-    const ids = MUSIC_TRACKS.filter((t) => t.pool === pool && this.playable(t.id)).map((t) => t.id);
+    const ids = MUSIC_TRACKS.filter((t) => inPool(t, pool) && this.playable(t.id)).map((t) => t.id);
     const opener = pool === "menu" && !this.openerPlayed ? OPENERS : undefined;
     const id = this.bags[pool].next(ids, opener);
     if (id && pool === "menu") this.openerPlayed = true;

@@ -62,7 +62,7 @@ import {
   type RacingLineWarning,
 } from "@/lib/render/racing-line-style";
 import type { AssistPreset } from "@/types/f1";
-import { MUSIC_TRACKS, type MusicPool } from "@/lib/audio/music-catalog";
+import { MUSIC_TRACKS, settingsPool, type MusicPool } from "@/lib/audio/music-catalog";
 import { GT_LIKE_DAMAGE_MODES, REV_COUNTER_SETTINGS, type GtLikeSettings } from "@/lib/settings/gt-like-hud";
 import { languageChoices } from "@/i18n/catalogs";
 import { t } from "@/i18n/runtime";
@@ -1749,11 +1749,11 @@ export const replayMusic = slider({ id: "replayMusic", get label() { return rt("
 
 /** One switch per soundtrack track, by pool (Advanced): a track switched off never plays */
 export const musicTrackRows = (pool: MusicPool) =>
-  MUSIC_TRACKS.filter((track) => track.pool === pool).map((track) =>
+  MUSIC_TRACKS.filter((track) => settingsPool(track) === pool).map((track) =>
     toggle({
       id: `music-${track.id}`,
       label: track.title,
-      hint: `${track.composer}, ${track.performer}`,
+      hint: track.performer ? `${track.composer}, ${track.performer}` : track.composer,
       advanced: true,
       ...lens<boolean>(
         (st) => !st.audio.musicOff.includes(track.id),

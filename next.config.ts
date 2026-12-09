@@ -17,13 +17,14 @@ const turbopackRoot = process.env.NEXT_TURBOPACK_ROOT;
 // `npm run dev` lists RISE Motordrome, the LC26 and the LC25 (src/lib/hosted-content.ts), which a clone doesn't carry:
 // a file of theirs that isn't in public/ is fetched from librecorsa.org, where they are hosted. Only the dev server: a
 // static export has no rewrites, and the deployed site serves these from the R2 bucket itself.
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
 const DEV_FETCHED_FOLDERS = ["/tracks/rwanda_official", "/tracks/rwanda_official_short", "/cars/f12026", "/lc26", "/cars/lc25"];
 const devFetched: NextConfig["rewrites"] = async () => ({
   beforeFiles: [],
   afterFiles: [],
   // After public/: a contributor's own copy of a file wins
   fallback: [
-    ...DEV_FETCHED_FOLDERS.map((dir) => ({ source: `${dir}/:path*`, destination: `https://librecorsa.org${dir}/:path*` })),
+    // FLUX Racing never borrows librecorsa.org's hosted cars and circuits (not licensed to this fork)
     ...(await devTestContentRewrites()),
   ],
 });
