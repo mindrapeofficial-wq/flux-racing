@@ -9,7 +9,7 @@ export const UPSTREAM_NAME = "LibreCorsa";
 export const UPSTREAM_REPO_URL = "https://github.com/librecorsa/librecorsa";
 export const SITE_DESCRIPTION =
   "FLUX Racing, based on LibreCorsa. Free, open-source sim racing in your browser: 500 Hz physics, open-wheelers, GT3s, prototypes, road cars and a kart, rain, AI races, online races and wheel force feedback. Nothing to install.";
-export const REPO_URL = "https://github.com/librecorsa/librecorsa";
+export const REPO_URL = "https://github.com/mindrapeofficial-wq/flux-racing";
 /** Where a rights holder asks for an asset to be credited, corrected or removed */
 export const TAKEDOWN_URL = `${REPO_URL}/issues/new?template=takedown-request.yml`;
 /** Voluntary tips (same as .github/FUNDING.yml); unlocks nothing in the game but the Supporter badge, the assets are non-commercial */
