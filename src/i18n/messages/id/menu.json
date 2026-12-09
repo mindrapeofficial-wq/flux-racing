@@ -554,7 +554,7 @@
     "carModelBy": "{car}: model oleh <name>{maker}</name>",
     "carPhysicsBy": "{car}: fisika oleh <name>{maker}</name>",
     "carRoleBy": "{car}: {role} oleh <name>{maker}</name>",
-    "gameBy": "FLUX Racing oleh <name>{maker}</name>",
+    "gameBy": "LibreCorsa oleh <name>{maker}</name>",
     "donateHint": "Kamu bisa berdonasi kepada mereka kapan saja lewat tombol Sumber di samping sirkuit atau mobil.",
     "readyAnnouncement": "Pemuatan selesai.",
     "lightsOut": "Lampu start padam: siap",

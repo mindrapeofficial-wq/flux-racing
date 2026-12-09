@@ -554,7 +554,7 @@
     "carModelBy": "{car}: model <name>{maker}</name>",
     "carPhysicsBy": "{car}: fizik <name>{maker}</name>",
     "carRoleBy": "{car}: {role} · <name>{maker}</name>",
-    "gameBy": "FLUX Racing · <name>{maker}</name>",
+    "gameBy": "LibreCorsa · <name>{maker}</name>",
     "donateHint": "Yapımcılara, pistin veya aracın yanındaki Kaynak düğmesinden dilediğin zaman bağış yapabilirsin.",
     "readyAnnouncement": "Yükleme tamamlandı.",
     "lightsOut": "Kalkış ışıkları söndü: hazır",

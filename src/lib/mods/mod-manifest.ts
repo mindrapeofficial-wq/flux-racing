@@ -25,8 +25,13 @@ export const MODS_PATH = "/mods";
  * Whether a copy of the game served from this host takes mods: the offline launcher and a clone's dev server, both on
  * this computer (loopback). A copy on the web has no Mods panel, reads no packages and asks for nothing under MODS_PATH:
  * mods are files on the player's own computer, as in other sims, and the site everyone plays on carries none of it.
+ * FLUX Racing's own site is the exception: its circuits and cars are the packages it serves under MODS_PATH.
  */
-export const modsAvailableOn = (hostname: string): boolean => /^(localhost|127\.0\.0\.1|\[::1\]|::1)$/i.test(hostname);
+export const modsAvailableOn = (hostname: string): boolean =>
+  /^(localhost|127\.0\.0\.1|\[::1\]|::1)$/i.test(hostname) || FLUX_RACING_HOSTS.includes(hostname.toLowerCase());
+
+/** FLUX Racing on the web (Cloudflare Pages), whose content is the mod packages beside the game */
+const FLUX_RACING_HOSTS: readonly string[] = ["racing.fluxplayable.com", "flux-racing.pages.dev"];
 
 /**
  * `author.name`: lowercase, the author's name first so two modders' packages never share an id. With a local id, a

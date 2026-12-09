@@ -554,7 +554,7 @@
     "carModelBy": "{car}: modelo de <name>{maker}</name>",
     "carPhysicsBy": "{car}: física de <name>{maker}</name>",
     "carRoleBy": "{car}: {role} de <name>{maker}</name>",
-    "gameBy": "FLUX Racing de <name>{maker}</name>",
+    "gameBy": "LibreCorsa de <name>{maker}</name>",
     "donateHint": "Puedes donarles cuando quieras desde el botón Fuente junto al circuito o al auto.",
     "readyAnnouncement": "Carga completada.",
     "lightsOut": "Semáforo apagado: listo",
