@@ -187,7 +187,7 @@ export interface AudioSettings {
   menuMusic: number;
   raceMusic: number;
   replayMusic: number;
-  /** Music while driving (practice, qualifying and a race up to the flag); off by default, the results music plays either way */
+  /** Music while driving (practice, qualifying and a race up to the flag); on by default in FLUX Racing, the results music plays either way */
   raceMusicOn: boolean;
   /** Soundtrack tracks switched off (ids from music-catalog.ts) */
   musicOff: string[];
@@ -750,7 +750,7 @@ export const DEFAULT_AUDIO_SETTINGS: AudioSettings = {
   menuMusic: 0.8,
   raceMusic: 0.2,
   replayMusic: 0.8,
-  raceMusicOn: false,
+  raceMusicOn: true,
   musicOff: [],
   musicMuted: false,
   spotter: false,
@@ -827,6 +827,8 @@ export const sanitizeColor = (v: string) => (/^#[0-9a-fA-F]{6}$/.test(v) ? v.toU
 export const FFB_POLARITY_V2_KEY = "bugesera.ffb_polarity_v2";
 /** Set once the spotter's default moved to off: an older save's inherited `spotter: true` is reset once */
 export const SPOTTER_DEFAULT_OFF_V2_KEY = "bugesera.spotter_default_off_v2";
+/** FLUX Racing turns the driving music on once for saves made while it was off by default */
+export const RACE_MUSIC_ON_FLUX_V1_KEY = "bugesera.race_music_on_flux_v1";
 /**
  * Set once automatic quality's desktop default moved to on (30 Nov 2026): an older desktop save's `autoQuality: false`
  * is moved to on once. A save keeps the whole graphics object, so the old default and a player's own "off" look the
@@ -1413,6 +1415,7 @@ export function loadPlayerSettings(): PlayerSettings {
     const raw = localStorage.getItem(SETTINGS_STORAGE_KEY);
     const polarityV2 = localStorage.getItem(FFB_POLARITY_V2_KEY) === "1";
     const spotterOffV2 = localStorage.getItem(SPOTTER_DEFAULT_OFF_V2_KEY) === "1";
+    const raceMusicOnV1 = localStorage.getItem(RACE_MUSIC_ON_FLUX_V1_KEY) === "1";
     const autoQualityV2 = localStorage.getItem(AUTO_QUALITY_ON_V2_KEY) === "1";
     const beltMinV1 = localStorage.getItem(FFB_BELT_MIN_FORCE_V1_KEY) === "1";
     const headLockedV1 = localStorage.getItem(HEAD_LOCKED_V1_KEY) === "1";
@@ -1432,6 +1435,13 @@ export function loadPlayerSettings(): PlayerSettings {
         settings = { ...settings, audio: { ...settings.audio, spotter: false } };
         if (isObj(json) && isObj(json.audio)) {
           json.audio.spotter = false;
+          migrated = true;
+        }
+      }
+      if (!raceMusicOnV1 && !settings.audio.raceMusicOn) {
+        settings = { ...settings, audio: { ...settings.audio, raceMusicOn: true } };
+        if (isObj(json) && isObj(json.audio)) {
+          json.audio.raceMusicOn = true;
           migrated = true;
         }
       }
@@ -1466,6 +1476,7 @@ export function loadPlayerSettings(): PlayerSettings {
     // Only after the migrated settings are stored (a failed write above skips it); nothing to migrate otherwise
     if (!polarityV2) localStorage.setItem(FFB_POLARITY_V2_KEY, "1");
     if (!spotterOffV2) localStorage.setItem(SPOTTER_DEFAULT_OFF_V2_KEY, "1");
+    if (!raceMusicOnV1) localStorage.setItem(RACE_MUSIC_ON_FLUX_V1_KEY, "1");
     if (!autoQualityV2) localStorage.setItem(AUTO_QUALITY_ON_V2_KEY, "1");
     if (!beltMinV1) localStorage.setItem(FFB_BELT_MIN_FORCE_V1_KEY, "1");
     if (!headLockedV1) localStorage.setItem(HEAD_LOCKED_V1_KEY, "1");
@@ -1507,6 +1518,7 @@ export function savePlayerSettings(settings: PlayerSettings) {
     localStorage.setItem(SETTINGS_STORAGE_KEY, JSON.stringify(settings));
     localStorage.setItem(FFB_POLARITY_V2_KEY, "1");
     localStorage.setItem(SPOTTER_DEFAULT_OFF_V2_KEY, "1");
+    localStorage.setItem(RACE_MUSIC_ON_FLUX_V1_KEY, "1");
     localStorage.setItem(AUTO_QUALITY_ON_V2_KEY, "1");
     localStorage.setItem(FFB_BELT_MIN_FORCE_V1_KEY, "1");
     localStorage.setItem(HEAD_LOCKED_V1_KEY, "1");
