@@ -248,9 +248,9 @@
     "eraBadge": "2026 物理",
     "era": "早期車款",
     "eraDetail": "採用 2026 物理模型，因此操控感受近似 2026 賽車，而非該車款當年的實際手感。",
-    "modBadge": "模組",
-    "mod": "已安裝的模組",
-    "modDetail": "來自你安裝的模組套件，套用於遊戲內的車輛模型。FLUX Racing 尚未驗證此模組，其單圈紀錄不會上傳至線上圈速榜。"
+    "modBadge": "社群",
+    "mod": "社群內容",
+    "modDetail": "來自社群的開源賽車，以遊戲的一款車輛模型為 FLUX Racing 調整。你的成績保存在這台裝置上。"
   },
   "physicsCheck": {
     "amgGt3": "其物理模型已對照真實 GT3 Evo 的遙測數據校驗。",
@@ -293,9 +293,9 @@
     "scanBadge": "掃描",
     "scan": "掃描轉換賽道",
     "scanDetail": "由社群 3D 模型自動轉換：道路、路緣石、緩衝區與護欄皆自網格擷取，細節可能與真實場地略有差異。",
-    "modBadge": "模組",
-    "mod": "已安裝的模組",
-    "modDetail": "來自你安裝的模組套件。FLUX Racing 尚未驗證此模組，其單圈紀錄不會上傳至線上圈速榜。"
+    "modBadge": "社群",
+    "mod": "社群內容",
+    "modDetail": "來自社群的開源賽道，為 FLUX Racing 調整。你的成績保存在這台裝置上。"
   },
   "circuitType": {
     "permanent": "常設賽道",

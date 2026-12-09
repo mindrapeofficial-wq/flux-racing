@@ -248,9 +248,9 @@
     "eraBadge": "Fisika 2026",
     "era": "Mobil lama",
     "eraDetail": "Menggunakan fisika 2026, sehingga pengendaliannya seperti mobil 2026, bukan seperti pada musim aslinya.",
-    "modBadge": "MOD",
-    "mod": "Mod terpasang",
-    "modDetail": "Dari paket mod yang kamu pasang, berbasis salah satu model kendaraan game. FLUX Racing belum memeriksanya, dan lap-nya tidak masuk ke papan waktu lap daring."
+    "modBadge": "KOMUNITAS",
+    "mod": "Konten komunitas",
+    "modDetail": "Mobil open source dari komunitas, disesuaikan untuk FLUX Racing di atas salah satu model kendaraan game. Waktumu tersimpan di perangkat ini."
   },
   "physicsCheck": {
     "amgGt3": "Fisikanya diperiksa terhadap telemetri GT3 Evo sungguhan.",
@@ -293,9 +293,9 @@
     "scanBadge": "Pindaian",
     "scan": "Hasil pindaian",
     "scanDetail": "Dikonversi otomatis dari model 3D komunitas: jalan, kerb, area run-off, dan pembatas ditelusuri dari mesh, sehingga detailnya bisa berbeda dari sirkuit aslinya.",
-    "modBadge": "MOD",
-    "mod": "Mod terpasang",
-    "modDetail": "Dari paket mod yang kamu pasang. FLUX Racing belum memeriksanya, dan lap-nya tidak masuk ke papan waktu lap daring."
+    "modBadge": "KOMUNITAS",
+    "mod": "Konten komunitas",
+    "modDetail": "Sirkuit open source dari komunitas, disesuaikan untuk FLUX Racing. Waktumu tersimpan di perangkat ini."
   },
   "circuitType": {
     "permanent": "Permanen",

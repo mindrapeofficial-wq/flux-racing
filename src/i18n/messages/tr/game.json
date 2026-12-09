@@ -248,9 +248,9 @@
     "eraBadge": "2026 fiziği",
     "era": "Eski araçlar",
     "eraDetail": "2026 fiziğiyle sürülür; kendi sezonundaki gibi değil 2026 aracı gibi tepki verir.",
-    "modBadge": "MOD",
-    "mod": "Yüklü modlar",
-    "modDetail": "Yüklediğin bir mod paketinden gelir ve oyunun araç modellerinden birini kullanır. FLUX Racing bunu denetlemedi; turları çevrimiçi tur tablolarına girmez."
+    "modBadge": "TOPLULUK",
+    "mod": "Topluluk içeriği",
+    "modDetail": "Topluluktan açık kaynaklı araç; FLUX Racing için oyunun araç modellerinden biri üzerinde uyarlandı. Sürelerin bu cihazda kalır."
   },
   "physicsCheck": {
     "amgGt3": "Fiziği, gerçek bir GT3 Evo’nun telemetrisiyle karşılaştırılarak doğrulanır.",
@@ -293,9 +293,9 @@
     "scanBadge": "Tarama",
     "scan": "Dönüştürülmüş taramalar",
     "scanDetail": "Topluluk yapımı 3B modelden otomatik dönüştürüldü: yol, kerbler, kaçış alanları ve bariyerler modelden çıkarıldığı için gerçek pistten farklılıklar olabilir.",
-    "modBadge": "MOD",
-    "mod": "Yüklü modlar",
-    "modDetail": "Yüklediğin bir mod paketinden gelir. FLUX Racing bunu denetlemedi; turları çevrimiçi tur tablolarına girmez."
+    "modBadge": "TOPLULUK",
+    "mod": "Topluluk içeriği",
+    "modDetail": "Topluluktan açık kaynaklı pist; FLUX Racing için uyarlandı. Sürelerin bu cihazda kalır."
   },
   "circuitType": {
     "permanent": "Kalıcı",

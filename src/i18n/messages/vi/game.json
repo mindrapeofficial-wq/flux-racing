@@ -248,9 +248,9 @@
     "eraBadge": "Vật lý 2026",
     "era": "Xe đời cũ",
     "eraDetail": "Chạy trên mô hình vật lý 2026, nên cảm giác lái giống xe năm 2026 hơn là như ở mùa giải gốc của nó.",
-    "modBadge": "MOD",
-    "mod": "Mod đã cài",
-    "modDetail": "Từ gói mod bạn đã cài, dùng một trong các mô hình xe của trò chơi. FLUX Racing chưa kiểm tra gói này và thành tích vòng sẽ không xuất hiện trên bảng xếp hạng trực tuyến."
+    "modBadge": "CỘNG ĐỒNG",
+    "mod": "Nội dung cộng đồng",
+    "modDetail": "Xe mã nguồn mở của cộng đồng, được chỉnh cho FLUX Racing trên một trong các mẫu xe của trò chơi. Thời gian của bạn được lưu trên thiết bị này."
   },
   "physicsCheck": {
     "amgGt3": "Mô hình vật lý được đối chiếu với dữ liệu đo từ xa của một chiếc GT3 Evo thật.",
@@ -293,9 +293,9 @@
     "scanBadge": "Bản quét",
     "scan": "Bản quét chuyển đổi",
     "scanDetail": "Chuyển đổi tự động từ mô hình 3D cộng đồng: mặt đường, gờ lề, vùng thoát hiểm và rào chắn được dựng lại từ lưới nên chi tiết có thể khác ngoài đời thực.",
-    "modBadge": "MOD",
-    "mod": "Mod đã cài",
-    "modDetail": "Từ gói mod bạn đã cài. FLUX Racing chưa kiểm tra gói này và thành tích vòng sẽ không xuất hiện trên bảng xếp hạng trực tuyến."
+    "modBadge": "CỘNG ĐỒNG",
+    "mod": "Nội dung cộng đồng",
+    "modDetail": "Đường đua mã nguồn mở của cộng đồng, được chỉnh cho FLUX Racing. Thời gian của bạn được lưu trên thiết bị này."
   },
   "circuitType": {
     "permanent": "Cố định",

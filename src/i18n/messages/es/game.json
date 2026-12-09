@@ -248,9 +248,9 @@
     "eraBadge": "FÍSICA 2026",
     "era": "Autos antiguos",
     "eraDetail": "Usa la física de 2026, así que se comporta como un auto de 2026 y no como en su propia temporada.",
-    "modBadge": "MOD",
-    "mod": "Mods instalados",
-    "modDetail": "Viene de un paquete de mods que instalaste y usa uno de los modelos de vehículo del juego. FLUX Racing no lo ha revisado y sus vueltas no entran en las clasificaciones en línea."
+    "modBadge": "COMUNIDAD",
+    "mod": "Contenido de la comunidad",
+    "modDetail": "Coche de la comunidad de código abierto, adaptado para FLUX Racing sobre uno de los modelos de vehículo del juego. Tus tiempos se guardan en este dispositivo."
   },
   "physicsCheck": {
     "amgGt3": "Su física se contrasta con la telemetría de un GT3 Evo real.",
@@ -293,9 +293,9 @@
     "scanBadge": "ESCANEADO",
     "scan": "Escaneos convertidos",
     "scanDetail": "Convertido automáticamente de un modelo 3D de la comunidad: la pista, los pianos, las zonas de escape y las barreras se trazan a partir de la malla, así que los detalles pueden diferir del lugar real.",
-    "modBadge": "MOD",
-    "mod": "Mods instalados",
-    "modDetail": "Viene de un paquete de mods que instalaste. FLUX Racing no lo ha revisado y sus vueltas no entran en las clasificaciones en línea."
+    "modBadge": "COMUNIDAD",
+    "mod": "Contenido de la comunidad",
+    "modDetail": "Circuito de la comunidad de código abierto, adaptado para FLUX Racing. Tus tiempos se guardan en este dispositivo."
   },
   "circuitType": {
     "permanent": "Permanente",

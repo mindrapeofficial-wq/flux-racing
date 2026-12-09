@@ -57,4 +57,8 @@ export function carMaker(carId: CarId): MakerLine {
 }
 
 /** The game itself, as the site names its maker */
+/** The game FLUX Racing is built on (LibreCorsa), as its site names its maker: kept in the credits, as its licence asks */
 export const GAME_MAKER: MakerLine = { role: "Game", name: "Alp Yalay" };
+
+/** FLUX Racing itself */
+export const FLUX_MAKER: MakerLine = { role: "Game", name: "Nyobe" };
