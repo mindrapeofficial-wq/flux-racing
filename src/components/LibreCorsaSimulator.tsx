@@ -109,6 +109,7 @@ import type { RaceKind } from "@/lib/sim/race-history";
 import { requestShellSync } from "@/lib/service-worker";
 import { F1TelemetryHud } from "@/components/F1TelemetryHud";
 import { loadStreamerMode, roomFromUrl, stripInviteRoomFromUrl } from "@/lib/net/invite-room";
+import { inFluxEmbed } from "@/components/FluxEmbedBridge";
 import { takeCareerLink, takeDriveLink } from "@/lib/home/drive-link";
 import { CAMERA_MODES, DEFAULT_DRIVING_CAMERA, nextCameraMode } from "@/lib/render/camera-modes";
 import { clampTyreSetup, saveTyreSetup } from "@/lib/sim/tyre-setup";
@@ -1194,6 +1195,7 @@ export const LibreCorsaSimulator: React.FC<LibreCorsaSimulatorProps> = ({ trackI
     const c = ownConditionsNow();
     getMultiplayerManager().setLobbySettings({ weather: c.weather, timeOfDay: c.timeOfDay, timeScale: c.timeScale });
   }, [restoreOwnConditionsNow, ownConditionsNow]);
+  const fluxRoomOpenedRef = useRef(false);
   const handleHostP2PRoom = useCallback(() => {
     const code = getMultiplayerManager().hostRoom();
     syncHostConditionsToLobby();
@@ -2198,8 +2200,12 @@ export const LibreCorsaSimulator: React.FC<LibreCorsaSimulatorProps> = ({ trackI
       getMultiplayerManager().joinRoom(inviteRoom);
       // In streamer mode the invite's code leaves the address bar once it is joined
       if (loadStreamerMode()) stripInviteRoomFromUrl();
+    } else if (!fluxRoomOpenedRef.current && inFluxEmbed() && getMultiplayerManager().status.roomCode === "") {
+      // FLUX Racing inside FLUX: the player's lobby is a room from the start, so friends can join it from FLUX
+      fluxRoomOpenedRef.current = true;
+      handleHostP2PRoom();
     }
-  }, [session, setPhase, inviteRoom, driveLink, handleTitleStart]);
+  }, [session, setPhase, inviteRoom, driveLink, handleTitleStart, handleHostP2PRoom]);
   const handleLoadingDone = useCallback(() => {
     setLoadingVisible(false);
     setSwapCover(null);

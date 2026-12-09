@@ -717,6 +717,8 @@ export class MultiplayerSyncManager {
       connectedWebRtcPeers: this.openPeerCount(),
     };
     this.onStatusChange?.({ ...this.status });
+    // FLUX Racing: FluxEmbedBridge tells FLUX which room this player is in, so friends can join from FLUX
+    if (typeof window !== 'undefined') window.dispatchEvent(new CustomEvent('lc:p2p-status', { detail: { ...this.status } }));
   }
 
   private initTransports(): void {
