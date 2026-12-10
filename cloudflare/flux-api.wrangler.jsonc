@@ -1,0 +1,24 @@
+{
+  // FLUX Racing's room server (cloudflare/flux-api.ts). Deploy: npx wrangler deploy --config cloudflare/flux-api.wrangler.jsonc
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "flux-racing-api",
+  "account_id": "4b3926b9765ba88b9086f32f8d26a9e3",
+  "main": "flux-api.ts",
+  "compatibility_date": "2026-10-01",
+  "vars": {
+    "ONLINE_ROOMS": "on",
+    "ONLINE_BOARD": "off",
+    "ONLINE_RACES": "off",
+    "ONLINE_USAGE": "off",
+    "ONLINE_LIVE": "off",
+    "ONLINE_ACCOUNTS": "off",
+    // The game's pages call this Worker from another origin
+    "DEV_ORIGINS": "https://racing.fluxplayable.com,https://flux-racing.pages.dev,http://localhost:3210"
+  },
+  "durable_objects": { "bindings": [{ "name": "ROOMS", "class_name": "RoomServer" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["RoomServer"] }],
+  "ratelimits": [{ "name": "ROOM_LIMIT", "namespace_id": "1001", "simple": { "limit": 30, "period": 60 } }],
+  "observability": { "enabled": true, "logs": { "invocation_logs": false } },
+  "workers_dev": true,
+  "preview_urls": false
+}
